@@ -1,7 +1,7 @@
-"use client";
 
+"use client"; 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "next/link"; 
 import Image from "next/image";
 import translations from "../translations";
 import { useLanguage } from "./LanguageContext";
@@ -16,13 +16,11 @@ export default function Header() {
   }, [language]);
 
   const t = translations[language] || translations.ar;
-
-  // Nav items with correct IDs for smooth scrolling
   const navItems = [
-    { name: t.nav.features, href: "#Features" },
-    { name: t.nav.howItWorks, href: "#howItWorks" },
-    { name: t.nav.pricing, href: "#pricing" },
-    { name: t.nav.contact, href: "#contact" }, 
+    { name: t.nav.features, href: "/Features" },
+    { name: t.nav.howItWorks, href: "/HowItWorks" },
+    { name: t.nav.pricing, href: "/Pricing" },
+    { name: t.nav.contact, href: "#Contact" }, 
   ];
 
   return (
@@ -39,7 +37,8 @@ export default function Header() {
           {/* 2. Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8 text-lg font-medium text-gray-800">
             {navItems.map((item, i) => (
-              <a
+          
+              <Link
                 key={i}
                 href={item.href}
                 className="relative group text-lg font-bold text-gray-800 transition-all duration-300 hover:text-[#10b981]"
@@ -49,7 +48,7 @@ export default function Header() {
                   className={`absolute bottom-[-2px] h-[3px] bg-[#10b981] transition-all duration-300 w-0 group-hover:w-full 
                   ${language === "ar" ? "right-0" : "left-0"}`}
                 ></span>
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -76,7 +75,7 @@ export default function Header() {
               className="bg-transparent border border-[#10b981] text-[#10b981] px-5 py-2 rounded-lg font-bold hover:bg-green-50 transition-all text-sm"
             >
               {t.login}
-            </Link>     
+            </Link>    
             
             {/* Register Button */}
             <Link href="/register">
@@ -110,14 +109,15 @@ export default function Header() {
             </div>
 
             {navItems.map((item, i) => (
-              <a 
+             
+              <Link 
                 key={i} 
                 href={item.href} 
                 className="hover:text-[#10b981] transition-colors py-1" 
                 onClick={() => setIsOpen(false)}
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
             
             <hr className="border-gray-50" />
@@ -139,6 +139,5 @@ export default function Header() {
         </div>
       )}
     </header>
-
   );
 }

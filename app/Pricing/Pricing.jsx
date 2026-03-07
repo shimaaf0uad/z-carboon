@@ -1,6 +1,6 @@
 
 "use client";
-import { useLanguage } from "./LanguageContext";
+import { useLanguage } from "../_component/LanguageContext";
 import translations from "../translations";
 import { motion } from "framer-motion";
 
@@ -9,7 +9,7 @@ export default function Pricing() {
     const t = translations[language].pricing;
 
     return (
-        <section id="pricing"className="py-20 bg-[#fcfdfd] overflow-hidden font-cairo">
+        <section id="pricing" className="py-20 bg-[#fcfdfd] overflow-hidden font-cairo">
             <div className="max-w-5xl mx-auto px-6">
 
                 {/* heading */}

@@ -3,12 +3,12 @@
 import { useState, useEffect } from "react";
 import Header from "./_component/Header";
 import Hero from "./_component/Hero";
-import AboutSection from "./_component/AboutSection";
-import FeaturesGrid from "./_component/FeaturesGrid";
+import AboutSection from "./HowItWorks/AboutSection";
+import FeaturesGrid from "./Features/FeaturesGrid";
 import AIInsights  from "./_component/AIInsights ";
 import ESGCompliance from "./_component/ESGCompliance";
 import Testimonials from "./_component/Testimonials";
-import Pricing from "./_component/Pricing";
+import Pricing from "./Pricing/Pricing";
 import  Footer from "./_component/Footer";
 
 export default function HomePage() {

@@ -3,8 +3,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useLanguage } from "./LanguageContext"; 
-import translations from "../translations"; 
+import { useLanguage } from "../_component/LanguageContext";
+import translations from "../translations";
 
 export default function HowItWorks() {
   const { language } = useLanguage();
@@ -16,15 +16,15 @@ export default function HowItWorks() {
   return (
     <section id="howItWorks" className="py-24 bg-[#fcfcfc] font-cairo" dir={isRtl ? 'rtl' : 'ltr'}>
       <div className="max-w-7xl mx-auto px-6">
-        
+
         {/* h2*/}
         <div className="text-center mb-20">
           <h2 className="text-3xl font-bold text-slate-800 mb-4 tracking-tight">
-             {t.title}
+            {t.title}
           </h2>
           <div className="w-12 h-1 bg-[#10b981] mx-auto rounded-full mb-6 opacity-80"></div>
           <p className="text-slate-400 text-base font-medium max-w-xl mx-auto leading-relaxed">
-             {t.subtitle}
+            {t.subtitle}
           </p>
         </div>
 
@@ -44,9 +44,9 @@ export default function HowItWorks() {
             >
               {/*img icon*/}
               <div className="w-16 h-16 mx-auto mb-8 rounded-2xl overflow-hidden shadow-inner bg-gray-50">
-                <img 
+                <img
                   src={`/icon/num${f.id}.jpg`}
-                  alt={f.title} 
+                  alt={f.title}
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
                   onError={(e) => { e.target.src = `https://ui-avatars.com/api/?name=${f.id}&background=10b981&color=fff&bold=true` }}
                 />
@@ -60,7 +60,7 @@ export default function HowItWorks() {
                 {f.desc}
               </p>
 
-              <motion.div 
+              <motion.div
                 className="absolute bottom-0 left-0 right-0 h-1 bg-[#10b981]"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: activeCard === f.id ? 1 : 0 }}

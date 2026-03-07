@@ -11,8 +11,33 @@ export default function RegisterPage() {
    const inputStyle = "w-full px-5 py-3.5 rounded-xl border-2 border-gray-100 text-black bg-white placeholder-gray-400 focus:bg-white focus:ring-4 focus:ring-[#10b981]/20 outline-none transition-all duration-300 shadow-sm font-bold";
 const focusAnimation = { scale: 1.01, borderColor: "#10b981" };
   return (
-
   < div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-6 font-cairo" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+         <button 
+         onClick={() => window.history.back()}
+         className="absolute top-8 right-8 lg:right-12 flex items-center gap-2 text-gray-400 hover:text-[#10b981] transition-all font-bold group"
+       >
+         <span className="text-sm">{language === 'ar' ? 'السابق' : 'Back'}</span>
+         <span className="group-hover:translate-x-1 transition-transform">
+           {language === 'ar' ? '←' : '→'}
+         </span>
+      </button>
+      <div className="fixed bottom-8 left-8 z-[99999]">
+        <Link 
+          href="/" 
+          className="flex items-center gap-3 bg-white border border-gray-100 px-4 py-2 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 group hover:-translate-y-1"
+        >
+          <div className="w-8 h-8 bg-[#10b981] text-white rounded-full flex items-center justify-center group-hover:bg-[#0da371] transition-colors shadow-sm shadow-green-200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className={`w-4 h-4 ${language === 'ar' ? 'rotate-180' : ''}`}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+          </div>
+          <span className="text-sm font-bold text-gray-600 group-hover:text-[#10b981]">
+            {language === 'ar' ? 'الصفحة الرئيسية' : 'Home Page'}
+          </span>
+        </Link>
+      </div>
+
+  
   <motion.div 
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
@@ -182,7 +207,8 @@ const focusAnimation = { scale: 1.01, borderColor: "#10b981" };
             {language === 'ar' ? 'تسجيل الدخول لدي حساب بالفعل؟' : 'Already have an account? Login'}
           </Link>
         </div>
-      </motion.div>
+      </motion.div> 
+     
     </div>
   );
 }
