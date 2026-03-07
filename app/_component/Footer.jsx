@@ -122,7 +122,7 @@ export default function Footer() {
 };
 
   return (
-    <footer id="contact" className="bg-white font-cairo" dir={isRtl ? "rtl" : "ltr"}>
+    <footer id="Contact" className="bg-white font-cairo" dir={isRtl ? "rtl" : "ltr"}>
       
       
       <div className="bg-[#10b981] py-16 md:py-20 px-6 text-center text-white">
