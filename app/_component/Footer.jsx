@@ -1,285 +1,237 @@
-"use client";
-import { motion } from "framer-motion";
-import { useLanguage } from "./LanguageContext";
-import translations from "../translations";
-import Image from "next/image";  
-
-export default function Footer() {
-  const { language } = useLanguage();
-  const t = translations[language].footer;
-  const common = translations[language].nav;
-  const isRtl = language === "ar";
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80; 
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
-  };
-
-  return (
-    <footer id="Contact" className="w-full font-cairo border-t border-gray-100 bg-white" dir={isRtl ? "rtl" : "ltr"}>
-      
-      
-      <div className="bg-[#10b981] py-16 px-6 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" /> 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-white text-3xl md:text-5xl font-black mb-6 leading-tight"
-          >
-            {t.ctaTitle}
-          </motion.h2>
-          
-          <motion.button 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => scrollToSection('contact')}
-            className="bg-white text-[#10b981] px-10 py-4 rounded-2xl font-black text-xl shadow-2xl hover:bg-gray-50 transition-colors"
-          >
-            {t.ctaButton}
-          </motion.button>
-        </div>
-      </div>
-
-      {/* 2. Links Section */}
-      <div className="py-20 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-16">
-          
-          {/* Logo & Description */}
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-3">
-              <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-gray-100 shadow-sm">
-                <Image 
-                  src="/Logo.jpg" 
-                  alt="Logo" 
-                  fill 
-                  className="object-cover"
-                />
-              </div>
-              <span className="text-2xl font-black text-[#10b981] tracking-tight">{t.siteName}</span>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs font-medium">
-              {t.description}
-            </p>
-          </div>
-
-         
-    
-          <div className="flex flex-col gap-6">
-            <h4 className="font-bold text-gray-900 text-lg uppercase tracking-wider">
-              {t.productTitle}
-            </h4>
-            <ul className="text-gray-500 space-y-4 text-base font-medium">
-              
-              {/* Features */}
-              <li 
-                onClick={() => scrollToSection('Features')} 
-                className="hover:text-[#10b981] cursor-pointer transition-all duration-300 flex items-center gap-2 group"
-              >
-                <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
-               
-                {common.features} 
-              </li>
-
-              {/* Pricing */}
-              <li 
-                onClick={() => scrollToSection('pricing')} 
-                className="hover:text-[#10b981] cursor-pointer transition-all duration-300 flex items-center gap-2 group"
-              >
-                <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
-                {common.pricing}
-              </li>
-              
-            </ul>
-          </div>
-
-        
-          <div className="flex flex-col gap-6">
-            <h4 className="font-bold text-gray-900 text-lg uppercase tracking-wider">{t.companyTitle}</h4>
-            <ul className="text-gray-500 space-y-4 text-base font-medium">
-              <li 
-                onClick={() => scrollToSection('howItWorks')} 
-                className="hover:text-[#10b981] cursor-pointer transition-colors flex items-center gap-2 group"
-              >
-                <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                {isRtl ? "كيف نعمل" : "howItWorks"}
-              </li>
-              <li>
-                <a href="mailto:support@carbon-vision.com" className="flex items-center gap-3 text-[#10b981] font-bold group">
-                  <div className="p-2 bg-[#10b981]/10 rounded-lg group-hover:bg-[#10b981] group-hover:text-white transition-all">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <span className="group-hover:underline">{t.contact}</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          
-          <div className="flex flex-col gap-6">
-            <h4 className="font-bold text-gray-900 text-lg uppercase tracking-wider">{t.legalTitle}</h4>
-            <ul className="text-gray-500 space-y-4 text-base font-medium">
-              <li className="hover:text-[#10b981] cursor-pointer transition-colors">{t.privacy}</li>
-              <li className="hover:text-[#10b981] cursor-pointer transition-colors">{t.terms}</li>
-            </ul>
-          </div>
-
-        </div>
-
-      
-        <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-gray-100 text-center">
-          <p className="text-gray-400 text-sm font-medium">
-            © 2026 <span className="text-[#10b981] font-black">{t.siteName}</span>. {isRtl ? 'جميع الحقوق محفوظة' : 'All rights reserved'}.
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-}
 // "use client";
-// import { motion } from "framer-motion";
+// import React from "react";
+// import Link from "next/link";
 // import { useLanguage } from "./LanguageContext";
 // import translations from "../translations";
-// import Image from "next/image";  
 
 // export default function Footer() {
 //   const { language } = useLanguage();
 //   const t = translations[language].footer;
-//   const common = translations[language].nav;
 //   const isRtl = language === "ar";
 
-
-//   const scrollToSection = (id) => {
-//     const element = document.getElementById(id);
-//     if (element) {
-//       element.scrollIntoView({ behavior: "smooth" });
-//     }
-//   };
-
 //   return (
-//     <footer id="Contact"className="w-full font-cairo border-t border-gray-100" dir={isRtl ? "rtl" : "ltr"}>
+//     <footer id="contact" className="bg-white font-cairo" dir={isRtl ? "rtl" : "ltr"}>
       
-//       <div className="bg-[#10b981] py-16 px-6 relative overflow-hidden">
-// <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" /> 
-//         <div className="max-w-4xl mx-auto text-center relative z-10">
-//           <motion.h2 
-//             initial={{ opacity: 0, y: 20 }}
-//             whileInView={{ opacity: 1, y: 0 }}
-//             className="text-white text-3xl md:text-5xl font-black mb-6 leading-tight"
-//           >
-//             {t.ctaTitle}
-//           </motion.h2>
-          
-//           <motion.button 
-//             whileHover={{ scale: 1.05 }}
-//             whileTap={{ scale: 0.95 }}
-//             onClick={() => scrollToSection('contact')}
-//             className="bg-white text-[#10b981] px-10 py-4 rounded-2xl font-black text-xl shadow-2xl hover:bg-gray-50 transition-colors"
-//           >
-//             {t.ctaButton}
-//           </motion.button>
+//       {/* 🚀 السكشن الأخضر (الـ CTA من الصورة) */}
+//       <div className="bg-[#10b981] py-16 md:py-20 px-6 text-center text-white">
+//         <div className="max-w-4xl mx-auto space-y-6">
+//           <h2 className="text-2xl md:text-4xl font-black leading-tight">
+//             {isRtl ? "انتقل باستدامتك إلى المستوى التالي" : "Take your sustainability to the next level"}
+//           </h2>
+//           <p className="text-white/90 text-sm md:text-base font-medium max-w-2xl mx-auto">
+//             {isRtl ? "ابدأ اليوم رحلتك نحو Net Zero مع Carbon Emission" : "Start your journey to Net Zero today with Carbon Emission"}
+//           </p>
+//           <div className="pt-4">
+//             <button className="bg-white text-[#10b981] px-8 py-3 rounded-full font-black shadow-lg hover:bg-gray-50 transition-all active:scale-95">
+//               {isRtl ? "ابدأ التقييم المجاني" : "Start Free Assessment"}
+//             </button>
+//           </div>
 //         </div>
 //       </div>
 
-//       {/* 2. Links Section*/}
-//       <div className="bg-white py-20 px-6">
-//         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-16">
+//       {/* 📦 الفوتر الرئيسي (من الصور) */}
+//       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+//         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 items-start">
           
-//           {/*logo ,dir */}
-//           <div className={`flex flex-col gap-6 ${isRtl ? 'text-right' : 'text-left'}`}>
-//             <div className="flex items-center gap-3">
-//               <div className="relative w-12 h-12">
-//                 {/*logo */}
-//                 <Image 
-//                   src="/Logo.jpg" 
-//                   alt="Logo" 
-//                   fill 
-//                   className="object-contain"
-//                 />
+//           {/* العمود 1: اللوجو */}
+//           <div className="col-span-2 md:col-span-1 space-y-4">
+//             <div className="flex items-center gap-2">
+//               <div className="w-8 h-8 bg-[#10b981] rounded-lg flex items-center justify-center text-white shrink-0">
+//                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+//                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V11a2 2 0 012-2h1.065" />
+//                 </svg>
 //               </div>
-//               <span className="text-2xl font-black text-[#10b981] tracking-tight">{t.siteName}</span>
+//               <span className="text-xl font-black text-[#10b981]">Carbon Emission</span>
 //             </div>
-//             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-//               {t.description}
+//             <p className="text-gray-400 text-xs leading-relaxed max-w-[200px] font-medium">
+//               {isRtl ? "إدارة الاستدامة وانبعاثات الكربون المدعومة بالذكاء الاصطناعي." : "AI-powered sustainability and carbon emissions management."}
 //             </p>
 //           </div>
 
-//           {/* Column 2*/}
-//           <div className={`flex flex-col gap-6 ${isRtl ? 'text-right' : 'text-left'}`}>
-//             <h4 className="font-bold text-gray-900 text-lg uppercase tracking-wider">{t.productTitle}</h4>
-//             <ul className="text-gray-500 space-y-4 text-base">
-//               <li onClick={() => scrollToSection('Features')} className="hover:text-[#10b981] cursor-pointer transition-colors flex items-center gap-2">
-//                 <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full opacity-0 hover:opacity-100 transition-opacity"></span>
-//                 {common.features}
-//               </li>
-//               <li onClick={() => scrollToSection('pricing')} className="hover:text-[#10b981] cursor-pointer transition-colors flex items-center gap-2">
-//                 <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full opacity-0 hover:opacity-100 transition-opacity"></span>
-//                 {common.pricing}
-//               </li>
+//           {/* العمود 2: Product */}
+//           <div className="space-y-4">
+//             <h4 className="font-bold text-gray-800 text-sm uppercase tracking-wider">Product</h4>
+//             <ul className="flex flex-col gap-3 text-gray-500 text-xs md:text-sm font-bold">
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">Features</li>
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">Pricing</li>
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">AI Insights</li>
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">ESG Reporting</li>
 //             </ul>
 //           </div>
 
-      
-// {/*Column 3:  */}
-// <div className={`flex flex-col gap-6 ${isRtl ? 'text-right' : 'text-left'}`}>
-//   <h4 className="font-bold text-gray-900 text-lg uppercase tracking-wider">
-//     {t.companyTitle}
-//   </h4>
-  
-//   <ul className="text-gray-500 space-y-4 text-base">
-//     <li 
-//       onClick={() => scrollToSection('howItWorks')} 
-//       className="hover:text-[#10b981] cursor-pointer transition-colors flex items-center gap-2 group"
-//     >
-//       <span className="w-1.5 h-1.5 bg-[#10b981] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-//       {isRtl ? "كيف نعمل" : "How it Works"}
-//     </li>
-    
-    
-//     <li>
-//       <a href="mailto:support@carbon-vision.com" className="flex items-center gap-3 text-[#10b981] font-bold group">
-//         <div className="p-2 bg-[#10b981]/10 rounded-lg group-hover:bg-[#10b981] group-hover:text-white transition-all">
-//           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-//             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-//           </svg>
-//         </div>
-//         <span className="group-hover:underline">{t.contact}</span>
-//       </a>
-//     </li>
-//   </ul>
-// </div>
-//           {/* Column 4: */}
-//           <div className={`flex flex-col gap-6 ${isRtl ? 'text-right' : 'text-left'}`}>
-//             <h4 className="font-bold text-gray-900 text-lg uppercase tracking-wider">{t.legalTitle}</h4>
-//             <ul className="text-gray-500 space-y-4 text-base">
-//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">{t.privacy}</li>
-//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">{t.terms}</li>
+//           {/* العمود 3: Company */}
+//           <div className="space-y-4">
+//             <h4 className="font-bold text-gray-800 text-sm uppercase tracking-wider">Company</h4>
+//             <ul className="flex flex-col gap-3 text-gray-500 text-xs md:text-sm font-bold">
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">About Us</li>
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">Careers</li>
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">Blog</li>
+//               <li className="hover:text-[#10b981] cursor-pointer transition-colors">Contact</li>
 //             </ul>
 //           </div>
 
+//           {/* العمود 4: Legal */}
+//           <div className="space-y-4">
+//             <h4 className="font-bold text-gray-800 text-sm uppercase tracking-wider">Legal</h4>
+//             <ul className="flex flex-col gap-3 text-gray-500 text-xs md:text-sm font-bold">
+//               <li><Link href="/privacy" className="hover:text-[#10b981]">Privacy Policy</Link></li>
+//               <li><Link href="/terms" className="hover:text-[#10b981]">Terms of Service</Link></li>
+//               <li><Link href="/cookies" className="hover:text-[#10b981]">Cookie Policy</Link></li>
+//             </ul>
+//           </div>
 //         </div>
 
-//         {/**/}
-//         <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-gray-100 text-center">
-//           <p className="text-gray-400 text-sm">
-//             © 2026 <span className="text-[#10b981] font-bold">{t.siteName}</span>. {isRtl ? 'جميع الحقوق محفوظة' : 'All rights reserved'}.
-//           </p>
+//         {/* 💡 الجزء السفلي: Made with Visily (من الصور) */}
+//         <div className="mt-20 flex flex-col items-start gap-4 grayscale opacity-40">
+//            <span className="text-4xl font-black text-gray-900 tracking-tighter flex items-center gap-2">
+//              Made with <span className="bg-[#5a42f5] text-white p-2 rounded-xl scale-75">V</span> Visily
+//            </span>
 //         </div>
 //       </div>
 //     </footer>
 //   );
 // }
+
+"use client";
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useLanguage } from "./LanguageContext";
+import translations from "../translations";
+
+export default function Footer() {
+  const { language } = useLanguage();
+
+  const t = translations[language].footer;
+  const nav = translations[language].nav;
+  const isRtl = language === "ar";
+
+ const scrollToSection = (id) => {
+  const element = document.getElementById(id);
+  if (element) {
+    const offset = 80; 
+    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+    
+    window.scrollTo({
+      top: elementPosition - offset,
+      behavior: "smooth", 
+    });
+  } else {
+    console.log("السكشن ده مش موجود يا هندسة: ", id);
+  }
+};
+
+  return (
+    <footer id="contact" className="bg-white font-cairo" dir={isRtl ? "rtl" : "ltr"}>
+      
+      
+      <div className="bg-[#10b981] py-16 md:py-20 px-6 text-center text-white">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <h2 className="text-2xl md:text-4xl font-black leading-tight">
+            {t.ctaTitle || (isRtl ? "انتقل باستدامتك إلى المستوى التالي" : "Take your sustainability to the next level")}
+          </h2>
+          <p className="text-white/90 text-sm md:text-base font-medium max-w-2xl mx-auto">
+            {t.ctaSubtitle || (isRtl ? "ابدأ اليوم رحلتك نحو Net Zero مع Carbon Emission" : "Start your journey to Net Zero today")}
+          </p>
+          <div className="pt-4">
+            <Link href="/register">
+              <button className="bg-white text-[#10b981] px-8 py-3 rounded-full font-black shadow-lg hover:bg-gray-50 transition-all active:scale-95">
+                {t.ctaButton || (isRtl ? "ابدأ الآن" : "Get Started")}
+              </button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+    
+      <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 items-start">
+          
+        <div className="col-span-2 md:col-span-1 space-y-4 text-center md:text-start">
+  <div className="flex items-center justify-center md:justify-start gap-2">
+    
+    <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-gray-100 shadow-sm shrink-0">
+      <Image 
+        src="/Logo.jpg"
+        alt="Logo" 
+        fill 
+        className="object-cover"
+      />
+    </div>
+    <span className="text-xl font-black text-[#10b981]">
+      {translations[language].siteName}
+    </span>
+  </div>
+  <p className="text-gray-400 text-xs leading-relaxed max-w-[200px] font-medium mx-auto md:mx-0">
+    {t.description}
+  </p>
+</div>
+
+          {/* العمود 2: المنتج (Product) */}
+         <div className="space-y-4 text-center md:text-start">
+  <h4 className="font-bold text-gray-800 text-sm uppercase tracking-wider">
+    {t.productTitle}
+  </h4>
+  <ul className="flex flex-col gap-3 text-gray-500 text-xs md:text-sm font-bold">
+
+    <li>
+      <Link 
+        href="/#Features" 
+        className="hover:text-[#10b981] cursor-pointer transition-colors block"
+      >
+        {nav.features}
+      </Link>
+    </li>
+
+    <li 
+      onClick={() => scrollToSection('pricing')} 
+      className="hover:text-[#10b981] cursor-pointer transition-colors"
+    >
+      {nav.pricing}
+    </li>
+
+  </ul>
+</div>
+          {/* (Company) */}
+         <div className="space-y-4 text-center md:text-start">
+  <h4 className="font-bold text-gray-800 text-sm uppercase tracking-wider">
+    {t.companyTitle}
+  </h4>
+  <ul className="flex flex-col gap-3 text-gray-500 text-xs md:text-sm font-bold">
+    
+
+    <li 
+      onClick={() => scrollToSection('howItWorks')} 
+      className="hover:text-[#10b981] cursor-pointer transition-colors"
+    >
+      {nav.howItWorks}
+    </li>
+
+  
+    <li>
+      <a 
+        href="mailto:support@carbon-vision.com" 
+        className="hover:text-[#10b981] cursor-pointer transition-colors block"
+      >
+        {nav.contact}
+      </a>
+    </li>
+
+  </ul>
+         </div>
+
+          {/*Legal) */}
+          <div className="space-y-4 text-center md:text-start">
+            <h4 className="font-bold text-gray-800 text-sm uppercase tracking-wider">{t.legalTitle}</h4>
+            <ul className="flex flex-col gap-3 text-gray-500 text-xs md:text-sm font-bold">
+              <li><Link href="/privacy" className="hover:text-[#10b981]">{t.privacy}</Link></li>
+              <li><Link href="/terms" className="hover:text-[#10b981]">{t.terms}</Link></li>
+            </ul>
+          </div>
+        </div>
+
+      
+      </div>
+    </footer>
+  );
+}

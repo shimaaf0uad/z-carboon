@@ -105,7 +105,7 @@ export default function ForgotPasswordPage() {
       </motion.div>
     </div>
   );
-}
+  }
 // "use client";
 
 // import { motion } from "framer-motion";
@@ -204,4 +204,4 @@ export default function ForgotPasswordPage() {
 //       </motion.div>
 //     </div>
 //   );
-// }
+// 
