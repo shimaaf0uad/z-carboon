@@ -8,12 +8,24 @@ const cairo = Cairo({
   weight: ["300", "400", "700", "900"], 
   display: "swap",
 });
+
+export const metadata = {
+  title: "Carbon Emissions",
+  description: "Sustainability and Carbon Tracking System",
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="ar">
       <body className={cairo.className}>
         <LanguageProvider>
-          {children} {/* شيلنا الهيدر والفوتر من هنا خالص */}
+          {children}
           <ScrollToTop />
         </LanguageProvider>
       </body>
